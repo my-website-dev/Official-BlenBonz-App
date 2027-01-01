@@ -1,0 +1,24 @@
+:root{--ink:#0b1b4d;--blue:#1f6bff;--sky:#8fd3ff;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{min-height:100vh;padding:32px 24px 44px 18px;font:600 16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);text-align:center;background:radial-gradient(#1f6bff33 2px,transparent 2.5px) 0 0/16px 16px,#eaf4ff}
+header{display:grid;justify-items:center;gap:12px;margin-bottom:30px}
+h1,h2,.btn,.clock b{font-family:'Lilita One',Impact,sans-serif;font-weight:400}
+h1{font-size:clamp(2.2rem,9vw,4rem);line-height:1.05;color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;text-shadow:0 7px 0 var(--blue);max-width:12ch}
+.card{max-width:760px;margin:auto;background:#fff;border:5px solid var(--ink);border-radius:28px;box-shadow:10px 10px 0 var(--ink);display:grid;overflow:hidden}
+.art{padding:26px;background:repeating-conic-gradient(from 0 at 50% 55%,#1f6bff 0 9deg,#3b82ff 9deg 18deg);border-bottom:5px solid var(--ink)}
+.art img{width:100%;max-width:300px;height:auto;filter:drop-shadow(0 8px 0 #0b1b4d66)}
+.info{padding:26px 16px;display:grid;gap:16px;align-content:center;justify-items:center}
+h2{font-size:2.6rem;line-height:1}
+#meta,#next{overflow-wrap:anywhere}
+#count{display:grid;gap:10px;padding:14px;border:3px solid var(--ink);border-radius:18px;background:var(--sky)}
+.clock{display:flex;gap:8px;justify-content:center}
+.clock span{background:#fff;border:3px solid var(--ink);border-radius:12px;min-width:66px;padding:4px;font-size:.8rem}
+.clock b{display:block;font-size:2rem;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;font-size:1.3rem;color:#fff;text-decoration:none;background:var(--blue);border:4px solid var(--ink);border-radius:18px;box-shadow:0 7px 0 var(--ink);transition:transform .15s ease-out,box-shadow .15s}
+.btn svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.btn:active{box-shadow:0 2px 0 var(--ink)}
+.btn:focus-visible{outline:4px dashed var(--ink);outline-offset:6px}
+.tilt{transition:transform .18s ease-out}
+@media(min-width:720px){.card{grid-template-columns:1fr 1fr}.art{display:grid;place-items:center;border:0;border-right:5px solid var(--ink)}}
+@media(prefers-reduced-motion:reduce){.btn,.tilt{transition:none}}

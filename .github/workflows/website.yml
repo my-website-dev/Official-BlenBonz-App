@@ -1,0 +1,58 @@
+name: Website BlenBonz
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      apk:
+        description: "Nama file APK baru di folder apk/ (kosongkan kalau hanya deploy)"
+        required: false
+      versi:
+        description: "Nomor versi baru"
+        required: false
+      menit:
+        description: "Hitung mundur (menit)"
+        default: "60"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Jadwalkan update
+        if: ${{ inputs.apk != '' }}
+        env:
+          APK: ${{ inputs.apk }}
+          VERSI: ${{ inputs.versi }}
+          MENIT: ${{ inputs.menit }}
+        run: |
+          python3 tools/jadwal.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Jadwalkan update $VERSI"
+          git push
+      - name: Siapkan file website
+        run: |
+          mkdir _site
+          cp -r index.html style.css app.js release.json img apk _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
