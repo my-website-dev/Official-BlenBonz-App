@@ -10,7 +10,11 @@
 
 Alamat website: `https://USERNAME.github.io/NAMA-REPO/`
 
-## Rilis update
+## Update 2.6.1 (sudah disiapkan)
+Hitung mundur 60 menit mulai otomatis saat file diupload. Kalau repository sudah ada,
+upload semua isi folder ini (termasuk `.github`) untuk menimpa yang lama.
+
+## Rilis update berikutnya
 1. Upload APK baru ke folder `apk/` (upload lewat web maksimal 25 MB).
 2. **Actions > Website BlenBonz > Run workflow**.
 3. Isi nama file (persis), nomor versi, dan menit hitung mundur (60 = 1 jam).

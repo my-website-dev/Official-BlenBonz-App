@@ -10,9 +10,11 @@ function show(app, label) {
 }
 
 function render() {
-  const up = data.update;
+  const up = data.update && data.update.releaseAt ? data.update : null;
   const left = up ? Math.ceil((Date.parse(up.releaseAt) - Date.now() - offset) / 1000) : 0;
   $('count').hidden = !(up && left > 0);
+  $('burst').hidden = !up;
+  $('burst').textContent = left > 0 ? 'Segera!' : 'Baru!';
   if (!up) return show(data.current, 'Download aplikasi');
   if (left <= 0) return show(up, 'Download update');
   show(data.current, 'Download aplikasi');

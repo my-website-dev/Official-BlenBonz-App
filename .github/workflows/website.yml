@@ -35,7 +35,6 @@ jobs:
         with:
           ref: main
       - name: Jadwalkan update
-        if: ${{ inputs.apk != '' }}
         env:
           APK: ${{ inputs.apk }}
           VERSI: ${{ inputs.versi }}
@@ -44,8 +43,7 @@ jobs:
           python3 tools/jadwal.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Jadwalkan update $VERSI"
-          git push
+          git diff --quiet || { git commit -am "Jadwalkan update"; git push; }
       - name: Siapkan file website
         run: |
           mkdir _site
