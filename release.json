@@ -1,4 +1,11 @@
 {
-  "current": { "version": "1.0.0.0.0.2.5.8", "file": "apk/BlenBonz-1_0_0_0_0_2_5_8.apk" },
-  "update": { "version": "1.0.0.0.0.2.6.1", "file": "apk/BlenBonz-1_0_0_0_0_2_6_1.apk", "menit": 60 }
+  "current": {
+    "version": "1.0.0.0.0.2.5.8",
+    "file": "apk/BlenBonz-1_0_0_0_0_2_5_8.apk"
+  },
+  "update": {
+    "version": "1.0.0.0.0.2.6.1",
+    "file": "apk/BlenBonz-1_0_0_0_0_2_6_1.apk",
+    "releaseAt": "2027-01-02T07:55:14+07:00"
+  }
 }
